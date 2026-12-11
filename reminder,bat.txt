@@ -1,0 +1,59 @@
+
+@echo off
+title SIMPLE REMINDER
+color 0A
+
+:menu
+cls
+echo ==============================
+echo        SIMPLE REMINDER
+echo ==============================
+echo.
+echo 1. Set New Reminder
+echo 2. Exit
+echo.
+echo ==============================
+set /p choice=Enter your choice (1/2):
+
+if "%choice%"=="1" goto reminder
+if "%choice%"=="2" exit
+
+echo Wrong choice! Try again.
+pause
+goto menu
+
+:reminder
+cls
+echo ==============================
+echo         SET REMINDER
+echo ==============================
+echo.
+set /p message=What should I remind you?
+echo.
+set /p seconds=After how many seconds?
+echo.
+
+echo ==============================
+echo Reminder Set Successfully!
+echo ==============================
+echo.
+echo Message: %message%
+echo Waiting for %seconds% seconds...
+echo.
+
+timeout /t %seconds% /nobreak >nul
+
+cls
+color 0E
+echo.
+echo ********************************
+echo          REMINDER ALERT!
+echo ********************************
+echo.
+echo %message%
+echo.
+echo ********************************
+echo.
+pause
+color 0A
+goto menu
